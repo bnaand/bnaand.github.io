@@ -1,43 +1,64 @@
 [
   {
-    "id": "feifanziyuan",
-    "name": "非凡视频",
-    "api": "http://api.ffzyapi.com/api.php/provide/vod/from/ffm3u8/at/xml/",
-    "nsfw": false,
-    "logo": "http://cj.ffzyapi.com/template/ffzy/static/picture/logo.png",
-    "type": 0,
-    "extra": {
-      "gfw": false
-    }
-  },
-  {
-    "id": "niangziziyuan",
-    "name": "量子视频",
-    "api": "https://cj.lziapi.com/api.php/provide/vod/from/lzm3u8/at/xml/",
-    "nsfw": false,
-    "logo": "http://23.224.101.30/template/lzizycom/static/picture/logo.png",
-    "type": 0,
-    "extra": {
-      "gfw": false
-    }
-  },
-  {
-    "id": "jinyingziyuan",
-    "name": "金鹰视频",
-    "api": "https://jyzyapi.com/provide/vod/from/jinyingm3u8/at/xml/",
-    "logo": "https://jyzyapi.com/template/jinying/images/logo.png",
-    "nsfw": false,
-    "type": 0,
-    "extra": {
-      "gfw": false
-    }
-  },
-  {
-  "key": "0091麻豆",
-  "name": "🐝91麻豆v",
+  "key": "非凡视频",
+  "name": "非凡视频",
   "type": 1,
-  "api": "https://91md.me/api.php/provide/vod/",
+  "api": "http://api.ffzyapi.com/api.php/provide/vod/at/xml/",
+  "playUrl":"https://svip.ffzyplay.com/?url=",
+  "searchable": 1,
+  "quickSearch": 1
+  },
+  {
+  "key": "量子资源网",
+  "name": "量子资源网",
+  "type": 1,
+  "api": "https://lzzyapi.com/api.php/provide/vod/",
   "playUrl":"https://lziplayer.com/?url=",
+  "searchable": 1,
+  "quickSearch": 1
+  },
+  {
+  "key": "快车资源",
+  "name": "快车资源",
+  "type": 1,
+  "api": "https://caiji.kuaichezy.top/api.php/provide/vod/at/xml/",
+  "playUrl":"https://jiexi.kuaichezy.info/m3u8/?url=",
+  "searchable": 1,
+  "quickSearch": 1
+  },
+  {
+  "key": "U酷资源",
+  "name": "U酷资源",
+  "type": 1,
+  "api": "https://api.ukuapi88.com/api.php/provide/vod/",
+  "playUrl":"https://api.ukubf.com/m3u8/?url=",
+  "searchable": 1,
+  "quickSearch": 1
+ },
+  {
+  "key": "金鹰资源",
+  "name": "金鹰资源",
+  "type": 1,
+  "api": "https://jyzyapi.com/provide/vod/",
+  "playUrl":"https://hd.iapijy.com/play?url=",
+  "searchable": 1,
+  "quickSearch": 1
+ },
+  {
+  "key": "红牛资源",
+  "name": "红牛资源",
+  "type": 1,
+  "api": "https://www.hongniuzy2.com/api.php/provide/vod/",
+  "playUrl":"https://www.hnjiexi.com/m3u8/?url=",
+  "searchable": 1,
+  "quickSearch": 1
+ },
+  {
+  "key": "360资源",
+  "name": "360资源",
+  "type": 1,
+  "api": "https://360zyzz.com/api.php/provide/vod/",
+  "playUrl":"https://www.360jiexi.com/player/?url=",
   "searchable": 1,
   "quickSearch": 1
  },
