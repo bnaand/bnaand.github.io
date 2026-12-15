@@ -31,5 +31,14 @@
     "extra": {
       "gfw": false
     }
-  }
+  },
+  {
+  "key": "0091麻豆",
+  "name": "🐝91麻豆v",
+  "type": 1,
+  "api": "https://91md.me/api.php/provide/vod/",
+  "playUrl":"https://lziplayer.com/?url=",
+  "searchable": 1,
+  "quickSearch": 1
+ },
 ]
