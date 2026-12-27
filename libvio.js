@@ -6,16 +6,16 @@
 
 const NAV_URL = "https://libviogroup.github.io/";
 const DEFAULT_HOSTS = [
-  "https://libvio.host",
   "https://www.libvios.com",
-  "https://www.libvio.io",
   "https://libviobd.com",
+  "https://www.libvio.io",
+  "https://libvio.host",
   "https://www.libvio.mov",
   "https://www.libhd.com",
   "https://www.libvio.in"
 ];
 const UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36";
-const TIMEOUT = 7000;
+const TIMEOUT = 4500;
 
 let base = "";
 let candidates = DEFAULT_HOSTS.slice();
