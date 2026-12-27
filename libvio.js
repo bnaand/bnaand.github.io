@@ -70,7 +70,7 @@ function discoverHosts() {
   // 导航页内容可能由前端脚本异步加载，因此只在备用域名都失败后再读取。
   const nav = request(NAV_URL, NAV_URL);
   if (!nav) return;
-  const matches = nav.match(/(?:https?:\\?\/\\?\/)?(?:www\.)?(?:libvio|libvios|libviobd|libhd)\.[a-z]{2,}/gi) || [];
+  const matches = nav.match(/(?:https?:\/\/)?(?:www\.)?(?:libvio|libvios|libviobd|libhd)\.[a-z]{2,}/gi) || [];
   for (let i = 0; i < matches.length; i++) addHost(matches[i]);
 }
 
@@ -102,8 +102,8 @@ function absolute(url) {
  */
 function toPath(path) {
   const value = String(path || "/");
-  if (/^https?:\\/\\//i.test(value)) {
-    const m = value.match(/^https?:\\/\\/[^/]+(\\/[^#]*)?/i);
+  if (/^https?:\/\//i.test(value)) {
+    const m = value.match(/^https?:\/\/[^/]+(\/[^#]*)?/i);
     return m && m[1] ? m[1] : "/";
   }
   return value.charAt(0) === "/" ? value : "/" + value;
