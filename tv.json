@@ -230,7 +230,7 @@
       "key": "libvio",
       "name": "LIBVIO",
       "type": 3,
-      "api": "https://raw.githubusercontent.com/bnaand/bnaand.github.io/refs/heads/main/libvio.js",
+      "api": "https://raw.githubusercontent.com/bnaand/bnaand.github.io/main/libvio.js",
       "ext": {},
       "searchable": 1,
       "quickSearch": 1,
