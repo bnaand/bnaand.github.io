@@ -1,3 +1,3 @@
 # bnaand.github.io
-https://bnaand.github.io/TV.json
-https://bnaand.github.io/tvbox.json
+# https://bnaand.github.io/tv.json
+# https://bnaand.github.io/tvbox.json
