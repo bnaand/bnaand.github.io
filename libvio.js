@@ -100,39 +100,44 @@ function absolute(url) {
  * 请求当前域名。只有当前域名失败时才轮询备用域名。
  * 成功后记住域名，后续分类/搜索/详情不再请求首页做健康检查。
  */
-function fetchPage(path) {
-  if (!base) {
-    const url = absolute(path);
-    let html = request(url, NAV_URL);
-    if (isSitePage(html)) return html;
-    return failover(path);
+function toPath(path) {
+  const value = String(path || "/");
+  if (/^https?:\\/\\//i.test(value)) {
+    const m = value.match(/^https?:\\/\\/[^/]+(\\/[^#]*)?/i);
+    return m && m[1] ? m[1] : "/";
   }
+  return value.charAt(0) === "/" ? value : "/" + value;
+}
 
-  let html = request(absolute(path), base + "/");
-  if (html) return html;
+function fetchPage(path) {
+  const requestPath = toPath(path);
+  if (!base && candidates.length) setHost(candidates[0]);
 
-  return failover(path);
+  if (base) {
+    const html = request(base + requestPath, base + "/");
+    if (isSitePage(html)) return html;
+  }
+  return failover(requestPath);
 }
 
 function failover(path) {
+  const requestPath = toPath(path);
   for (let i = 0; i < candidates.length; i++) {
     const h = candidates[i];
     if (h === base) continue;
-    const url = h + (String(path).charAt(0) === "/" ? path : "/" + path);
-    const html = request(url, h + "/");
+    const html = request(h + requestPath, h + "/");
     if (isSitePage(html)) {
       setHost(h);
       return html;
     }
   }
 
-  // 候选域名均失败时，最后才尝试导航页动态发现新域名。
+  // 只有默认候选全部失效时才读取发布页；只检测新发现的域名。
+  const oldCount = candidates.length;
   discoverHosts();
-  for (let i = 0; i < candidates.length; i++) {
+  for (let i = oldCount; i < candidates.length; i++) {
     const h = candidates[i];
-    if (h === base) continue;
-    const url = h + (String(path).charAt(0) === "/" ? path : "/" + path);
-    const html = request(url, h + "/");
+    const html = request(h + requestPath, h + "/");
     if (isSitePage(html)) {
       setHost(h);
       return html;
